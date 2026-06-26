@@ -1,1 +1,39 @@
-ff
+name: Repository audit
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+      - master
+      - work
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  repository-audit:
+    name: Repository hygiene audit
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: List tracked files
+        run: git ls-files
+
+      - name: Check for common secret patterns
+        shell: bash
+        run: |
+          set -euo pipefail
+          if git grep -nE '(AKIA[0-9A-Z]{16}|ASIA[0-9A-Z]{16}|-----BEGIN (RSA|DSA|EC|OPENSSH|PGP) PRIVATE KEY-----|xox[baprs]-[0-9A-Za-z-]+|gh[pousr]_[A-Za-z0-9_]{36,}|github_pat_[A-Za-z0-9_]+|sk-[A-Za-z0-9]{20,}|password[[:space:]]*[:=]|passwd[[:space:]]*[:=]|secret[[:space:]]*[:=]|token[[:space:]]*[:=]|api[_-]?key[[:space:]]*[:=])'; then
+            echo 'Potential secret-like values were found. Review the matches above.' >&2
+            exit 1
+          fi
+          echo 'No common secret patterns found.'
+
+      - name: Validate workflow YAML files
+        shell: bash
+        run: |
+          ruby -e 'require "yaml"; Dir[".github/workflows/*.yml"].each { |path| YAML.load_file(path); puts "Validated #{path}" }'
