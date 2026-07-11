@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000" role="img" aria-labelledby="title desc">
+  <title id="title">Conceptual diagram of language and pattern processing in current AI models</title>
+  <desc id="desc">A dark neon infographic with a central Language and Pattern Processing node connected to context window, tools, safety checks, response generation, and optional memory. A separate dashed box notes open scientific debate about consciousness and that current models are not shown to be conscious.</desc>
+  <defs>
+    <radialGradient id="bgGlow" cx="50%" cy="45%" r="70%">
+      <stop offset="0%" stop-color="#172448"/>
+      <stop offset="55%" stop-color="#0a1024"/>
+      <stop offset="100%" stop-color="#040710"/>
+    </radialGradient>
+    <linearGradient id="nodeFill" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1d2b58"/>
+      <stop offset="100%" stop-color="#071326"/>
+    </linearGradient>
+    <linearGradient id="cyanPink" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#22f3ff"/>
+      <stop offset="100%" stop-color="#ff4fd8"/>
+    </linearGradient>
+    <filter id="softGlow" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="8" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <filter id="lineGlow" x="-80%" y="-80%" width="260%" height="260%">
+      <feGaussianBlur stdDeviation="5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <style>
+      .title { font: 700 48px Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif; fill: #f4fbff; letter-spacing: .5px; }
+      .subtitle { font: 400 23px Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif; fill: #a9c7de; }
+      .nodeText { font: 700 29px Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif; fill: #f8fdff; text-anchor: middle; dominant-baseline: middle; }
+      .smallText { font: 500 22px Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif; fill: #d9f8ff; text-anchor: middle; dominant-baseline: middle; }
+      .noteText { font: 600 27px Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif; fill: #fff6cf; text-anchor: middle; }
+      .finePrint { font: 400 20px Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif; fill: #b9c7d6; text-anchor: middle; }
+      .branch { stroke: url(#cyanPink); stroke-width: 5; fill: none; stroke-linecap: round; opacity: .9; filter: url(#lineGlow); }
+      .node { fill: url(#nodeFill); stroke: #35efff; stroke-width: 3; filter: url(#softGlow); }
+      .outerNode { fill: #09142b; stroke: #ff4fd8; stroke-width: 3; filter: url(#softGlow); }
+      .dashBox { fill: rgba(9,20,43,.78); stroke: #ffe66d; stroke-width: 4; stroke-dasharray: 18 14; rx: 30; filter: url(#softGlow); }
+      .grid { stroke: #153357; stroke-width: 1; opacity: .28; }
+      .spark { fill: #23f3ff; opacity: .75; filter: url(#softGlow); }
+    </style>
+  </defs>
+
+  <rect width="1600" height="1000" fill="url(#bgGlow)"/>
+  <g aria-hidden="true">
+    <path class="grid" d="M0 160H1600M0 320H1600M0 480H1600M0 640H1600M0 800H1600M160 0V1000M320 0V1000M480 0V1000M640 0V1000M800 0V1000M960 0V1000M1120 0V1000M1280 0V1000M1440 0V1000"/>
+    <circle class="spark" cx="183" cy="184" r="4"/><circle class="spark" cx="1385" cy="214" r="5"/><circle class="spark" cx="266" cy="771" r="3"/><circle class="spark" cx="1200" cy="819" r="4"/><circle class="spark" cx="773" cy="869" r="3"/>
+  </g>
+
+  <text class="title" x="800" y="82" text-anchor="middle">How a Language Model Is Framed Conceptually</text>
+  <text class="subtitle" x="800" y="124" text-anchor="middle">Conceptual diagram — not a depiction of consciousness</text>
+
+  <path class="branch" d="M800 465 C650 380 512 325 384 285"/>
+  <path class="branch" d="M800 465 C947 380 1088 325 1216 285"/>
+  <path class="branch" d="M800 500 C625 516 470 555 330 628"/>
+  <path class="branch" d="M800 500 C975 516 1130 555 1270 628"/>
+  <path class="branch" d="M800 555 C800 638 800 699 800 760"/>
+
+  <ellipse class="node" cx="800" cy="500" rx="245" ry="118"/>
+  <text class="nodeText" x="800" y="482">Language &amp;</text>
+  <text class="nodeText" x="800" y="522">Pattern Processing</text>
+
+  <g>
+    <rect class="outerNode" x="220" y="220" width="328" height="124" rx="31"/>
+    <text class="smallText" x="384" y="282">Context Window</text>
+  </g>
+  <g>
+    <rect class="outerNode" x="1052" y="220" width="328" height="124" rx="31"/>
+    <text class="smallText" x="1216" y="282">Tools</text>
+  </g>
+  <g>
+    <rect class="outerNode" x="166" y="570" width="328" height="124" rx="31"/>
+    <text class="smallText" x="330" y="632">Safety Checks</text>
+  </g>
+  <g>
+    <rect class="outerNode" x="1106" y="570" width="328" height="124" rx="31"/>
+    <text class="smallText" x="1270" y="632">Response Generation</text>
+  </g>
+  <g>
+    <rect class="outerNode" x="636" y="740" width="328" height="124" rx="31"/>
+    <text class="smallText" x="800" y="802">Optional Memory</text>
+  </g>
+
+  <rect class="dashBox" x="470" y="875" width="660" height="86" rx="28"/>
+  <text class="noteText" x="800" y="910">Open Scientific Debate: Consciousness?</text>
+  <text class="finePrint" x="800" y="943">Current models not shown to be conscious</text>
+</svg>
